@@ -1,0 +1,142 @@
+.panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.panel__title {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: #e8a33d;
+  margin: 0 0 0.75rem;
+}
+
+.panel__hint {
+  font-size: 0.8rem;
+  color: #8fa6c2;
+  line-height: 1.5;
+}
+
+.panel__actions {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: #8fa6c2;
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+
+  button {
+    background: none;
+    border: none;
+    color: #4fa3d1;
+    cursor: pointer;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .divider {
+    color: #1c3349;
+  }
+}
+
+.legend-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.3rem;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:hover {
+    background: #132a42;
+  }
+
+  &--official {
+    .legend-row__id,
+    .legend-row__name {
+      color: #f4f1e8;
+      font-weight: 600;
+    }
+  }
+
+  input[type='checkbox'] {
+    accent-color: #e8a33d;
+    width: 13px;
+    height: 13px;
+    flex: none;
+  }
+}
+
+.legend-row__swatch {
+  flex: none;
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-row__id {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  color: #dce8f2;
+  flex: none;
+  width: 3.6em;
+}
+
+.legend-row__name {
+  font-size: 0.74rem;
+  color: #8fa6c2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ── Model tooltip ─────────────────────────────────────────────────────────────
+// position: fixed so it escapes the sidebar's overflow-y:auto clipping context.
+
+.model-tooltip {
+  position: fixed;
+  z-index: 2000;
+  transform: translateY(-50%);
+  width: 230px;
+  background: #0f2136;
+  border: 1px solid #1c3349;
+  border-radius: 4px;
+  padding: 0.6rem 0.75rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+
+.model-tooltip__id {
+  display: block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #e8a33d;
+  margin-bottom: 0.3rem;
+}
+
+.model-tooltip__desc {
+  margin: 0;
+  font-size: 0.74rem;
+  color: #8fa6c2;
+  line-height: 1.55;
+}

@@ -1,0 +1,63 @@
+@use 'leaflet/dist/leaflet.css';
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  background: #0a1622;
+  color: #dce8f2;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f2136;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1c3349;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2a4a68;
+}
+
+// Shared panel look used by the sidebar sections (storm list, legend).
+.panel {
+  background: #132a42;
+  border: 1px solid #1c3349;
+  border-radius: 5px;
+  padding: 0.85rem;
+}
+
+// Respect reduced-motion preferences across the app.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "API: run dev server",
+      "type": "shell",
+      "command": "uvicorn app.main:app --reload --port 8000",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "dev" }
+    },
+    {
+      "label": "Web: run dev server",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "dev" }
+    },
+    {
+      "label": "Run full app (API + Web)",
+      "dependsOn": ["API: run dev server", "Web: run dev server"],
+      "problemMatcher": []
+    }
+  ]
+}

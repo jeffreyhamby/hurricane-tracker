@@ -1,0 +1,45 @@
+<div class="panel">
+  <h2 class="panel__title">Active Storms</h2>
+
+  @if (loading()) {
+    <p class="panel__hint">Checking NHC for active systems&hellip;</p>
+  }
+
+  @if (error()) {
+    <p class="panel__error">{{ error() }}</p>
+  }
+
+  @if (!loading() && !error() && storms().length === 0) {
+    <p class="panel__hint">
+      No active storms right now. Nothing forming means nothing to track -
+      check back during hurricane season (June&ndash;November, Atlantic).
+    </p>
+  }
+
+  <ul class="storm-list">
+    @for (storm of storms(); track storm.atcfId) {
+      <li>
+        <button
+          type="button"
+          class="storm-item"
+          [class.storm-item--active]="storm.atcfId === selectedAtcfId()"
+          (click)="pick.emit(storm.atcfId)"
+        >
+          <span
+            class="storm-item__dot"
+            [style.background]="colorForWindSpeed(storm.intensityKt)"
+          ></span>
+          <span class="storm-item__body">
+            <span class="storm-item__name">{{ storm.name }}</span>
+            <span class="storm-item__meta">
+              {{ categoryForWindSpeed(storm.intensityKt) }}
+              @if (storm.intensityKt != null) {
+                &middot; {{ storm.intensityKt }} kt
+              }
+            </span>
+          </span>
+        </button>
+      </li>
+    }
+  </ul>
+</div>

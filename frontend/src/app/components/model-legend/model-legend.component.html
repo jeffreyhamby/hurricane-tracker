@@ -1,0 +1,44 @@
+<div class="panel">
+  <div class="panel__header">
+    <h2 class="panel__title">Model Guidance</h2>
+    @if (rows().length > 0) {
+      <div class="panel__actions">
+        <button type="button" (click)="showAll.emit()">all</button>
+        <span class="divider">/</span>
+        <button type="button" (click)="hideAll.emit()">none</button>
+      </div>
+    }
+  </div>
+
+  @if (rows().length === 0) {
+    <p class="panel__hint">Select a storm to see its forecast models.</p>
+  }
+
+  <ul class="legend-list">
+    @for (row of rows(); track row.modelId) {
+      <li (mouseenter)="onRowEnter($event, row.modelId)" (mouseleave)="onRowLeave()">
+        <label class="legend-row" [class.legend-row--official]="row.isOfficial">
+          <input
+            type="checkbox"
+            [checked]="row.visible"
+            (change)="toggleModel.emit(row.modelId)"
+          />
+          <span class="legend-row__swatch" [style.background]="row.color"></span>
+          <span class="legend-row__id">{{ row.modelId }}</span>
+          <span class="legend-row__name">{{ row.modelName }}</span>
+        </label>
+      </li>
+    }
+  </ul>
+</div>
+
+@if (tooltipModelId() && tooltipDescription()) {
+  <div
+    class="model-tooltip"
+    [style.left.px]="tooltipPos().x"
+    [style.top.px]="tooltipPos().y"
+  >
+    <span class="model-tooltip__id">{{ tooltipModelId() }}</span>
+    <p class="model-tooltip__desc">{{ tooltipDescription() }}</p>
+  </div>
+}

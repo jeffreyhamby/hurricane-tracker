@@ -1,0 +1,176 @@
+:host {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.map-host {
+  height: 100%;
+  width: 100%;
+  background: #0a1622;
+}
+
+// CSS fullscreen fallback for iOS Safari (which lacks the Fullscreen API).
+// The native Fullscreen API sets :fullscreen on the element; this class is
+// applied manually when requestFullscreen() is unavailable.
+.map-host--fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9999 !important;
+}
+
+// Dim + cool the OSM tiles so bright basemap colors don't fight the
+// track lines - gives the map a nautical-chart feel rather than a
+// stock web-map look.
+::ng-deep .chart-tiles {
+  filter: brightness(0.62) saturate(0.75) hue-rotate(-6deg) contrast(1.05);
+}
+
+::ng-deep .leaflet-tooltip {
+  background: #0f2136;
+  border: 1px solid #1c3349;
+  color: #dce8f2;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  padding: 6px 8px;
+}
+
+::ng-deep .leaflet-tooltip-top::before {
+  border-top-color: #1c3349;
+}
+
+::ng-deep .leaflet-control-attribution {
+  background: rgba(10, 22, 34, 0.75) !important;
+  color: #8fa6c2 !important;
+}
+
+::ng-deep .leaflet-control-attribution a {
+  color: #4fa3d1 !important;
+}
+
+// Zoom buttons + the appended fullscreen button share the same leaflet-bar
+::ng-deep .leaflet-control-zoom a,
+::ng-deep .leaflet-control-zoom-fullscreen {
+  background: #0f2136 !important;
+  color: #dce8f2 !important;
+  border-color: #1c3349 !important;
+}
+
+::ng-deep .leaflet-control-zoom-fullscreen {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 30px !important;
+  height: 30px !important;
+  font-size: 1rem;
+  border-top: 1px solid #1c3349 !important;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background: #132a42 !important;
+  }
+}
+
+// ── Location search control (top-left) ───────────────────────────────────────
+
+::ng-deep .location-search-control {
+  margin: 0;
+}
+
+::ng-deep .search-form {
+  display: flex;
+  align-items: stretch;
+  height: 30px;
+  border: 1px solid #1c3349;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.5);
+}
+
+::ng-deep .search-input {
+  background: #0f2136;
+  color: #dce8f2;
+  border: none;
+  padding: 0 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  width: 200px;
+  outline: none;
+
+  &::placeholder {
+    color: #4d6b88;
+  }
+}
+
+::ng-deep .search-btn {
+  background: #1c3349;
+  color: #dce8f2;
+  border: none;
+  border-left: 1px solid #263f57;
+  padding: 0 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &:hover {
+    background: #2a4a65;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+// ── Custom location pin icon ──────────────────────────────────────────────────
+
+::ng-deep .location-pin {
+  background: transparent !important;
+  border: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  cursor: pointer !important;
+}
+
+::ng-deep .pin-head {
+  width: 18px;
+  height: 18px;
+  background: #e8a33d;
+  border: 2px solid #0a1622;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+
+::ng-deep .pin-stem {
+  width: 2px;
+  height: 14px;
+  background: #e8a33d;
+  border-radius: 0 0 2px 2px;
+  flex-shrink: 0;
+}
+
+// ── Mobile adjustments ────────────────────────────────────────────────────────
+
+@media (max-width: 720px) {
+  // Slightly narrower search input to leave room for the map on phones
+  ::ng-deep .search-input {
+    width: 150px;
+    font-size: 0.73rem;
+  }
+
+  // Larger tap targets for zoom / fullscreen buttons on touch screens
+  ::ng-deep .leaflet-control-zoom a,
+  ::ng-deep .leaflet-control-zoom-fullscreen {
+    width: 36px !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    font-size: 18px !important;
+  }
+}
