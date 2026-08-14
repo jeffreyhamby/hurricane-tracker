@@ -1,3 +1,10 @@
+.panel__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
 .panel__title {
   font-family: 'Oswald', sans-serif;
   font-weight: 600;
@@ -5,7 +12,13 @@
   text-transform: uppercase;
   font-size: 0.85rem;
   color: #e8a33d;
-  margin: 0 0 0.75rem;
+  margin: 0;
+}
+
+.panel__count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: #8fa6c2;
 }
 
 .panel__hint {
@@ -29,6 +42,68 @@
   gap: 0.4rem;
 }
 
+.accordion {
+  border-top: 1px solid #1c3349;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+
+  &:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+  }
+}
+
+.accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  list-style: none;
+  padding: 0.2rem 0;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.accordion__label {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #dce8f2;
+
+  &::before {
+    content: '\25B8';
+    display: inline-block;
+    margin-right: 0.4rem;
+    color: #8fa6c2;
+    transition: transform 0.12s ease;
+  }
+}
+
+details[open] > .accordion__summary .accordion__label::before {
+  transform: rotate(90deg);
+}
+
+.accordion__count {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.68rem;
+  color: #8fa6c2;
+  background: #1c3349;
+  border-radius: 3px;
+  padding: 0.05rem 0.4rem;
+}
+
+.accordion__note {
+  font-size: 0.68rem;
+  line-height: 1.5;
+  color: #5d7590;
+  margin: 0.3rem 0 0.5rem;
+}
+
 .storm-item {
   display: flex;
   align-items: center;
@@ -49,6 +124,30 @@
   &--active {
     background: #132a42;
     border-color: #e8a33d;
+  }
+
+  input[type='checkbox'] {
+    accent-color: #e8a33d;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+}
+
+.storm-item__spinner {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin-left: auto;
+  border: 2px solid #1c3349;
+  border-top-color: #e8a33d;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

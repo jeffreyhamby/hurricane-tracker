@@ -146,12 +146,6 @@ def parse_a_deck(raw_text: str) -> tuple[list[ModelTrack], list[TrackPoint]]:
             vmax = float(fields[8]) if len(fields) > 8 and fields[8] else None
             mslp = float(fields[9]) if len(fields) > 9 and fields[9] else None
             storm_type = fields[10] if len(fields) > 10 else None
-            # Wind radii: fields 11–16 may appear on separate lines per wind threshold
-            rad_kt = int(fields[11]) if len(fields) > 11 and fields[11] else None
-            rad1 = float(fields[13]) if len(fields) > 13 and fields[13] else None
-            rad2 = float(fields[14]) if len(fields) > 14 and fields[14] else None
-            rad3 = float(fields[15]) if len(fields) > 15 and fields[15] else None
-            rad4 = float(fields[16]) if len(fields) > 16 and fields[16] else None
             storm_name = fields[27].strip() if len(fields) > 27 else None
         except (ValueError, IndexError):
             continue
@@ -171,11 +165,6 @@ def parse_a_deck(raw_text: str) -> tuple[list[ModelTrack], list[TrackPoint]]:
                 "mslp": mslp,
                 "storm_type": storm_type,
                 "storm_name": storm_name,
-                "rad_kt": rad_kt,
-                "rad1": rad1,
-                "rad2": rad2,
-                "rad3": rad3,
-                "rad4": rad4,
             }
         )
 
@@ -211,25 +200,21 @@ def parse_a_deck(raw_text: str) -> tuple[list[ModelTrack], list[TrackPoint]]:
         latest_rows = [r for r in rows if r["date"] == latest_date]
         latest_rows.sort(key=lambda r: r["tau"])
 
-        # Group by tau — each lead time can appear on multiple rows (one per wind
-        # threshold: 34, 50, 64 kt) carrying different radius quadrant values.
-        rows_by_tau: dict[int, list[dict]] = {}
-        for r in latest_rows:
-            rows_by_tau.setdefault(r["tau"], []).append(r)
-
         points: list[TrackPoint] = []
-        for tau in sorted(rows_by_tau.keys()):
-            primary = rows_by_tau[tau][0]
+        seen_tau: set[int] = set()
+        for r in latest_rows:
+            if r["tau"] in seen_tau:
+                continue
+            seen_tau.add(r["tau"])
             points.append(
                 TrackPoint(
-                    tau=tau,
-                    lat=primary["lat"],
-                    lon=primary["lon"],
-                    valid_time=_to_iso(latest_date, hours_offset=tau),
-                    max_wind_kt=primary["vmax"],
-                    min_pressure_mb=primary["mslp"],
-                    storm_type=primary["storm_type"],
-                    radius_nm=_extract_radius(rows_by_tau[tau]),
+                    tau=r["tau"],
+                    lat=r["lat"],
+                    lon=r["lon"],
+                    valid_time=_to_iso(latest_date, hours_offset=r["tau"]),
+                    max_wind_kt=r["vmax"],
+                    min_pressure_mb=r["mslp"],
+                    storm_type=r["storm_type"],
                 )
             )
 
@@ -257,21 +242,6 @@ def parse_a_deck(raw_text: str) -> tuple[list[ModelTrack], list[TrackPoint]]:
 
     forecast_tracks.sort(key=sort_key)
     return forecast_tracks, best_track_points
-
-
-def _extract_radius(rows: list[dict]) -> float | None:
-    """Return the average 34-kt wind radius (nm) from a group of rows sharing
-    the same tau.  Falls back to the 50-kt or 64-kt threshold if 34 kt is
-    absent.  Returns None when no usable radius data is present."""
-    for threshold in (34, 50, 64):
-        for r in rows:
-            if r.get("rad_kt") != threshold:
-                continue
-            valid = [v for k in ("rad1", "rad2", "rad3", "rad4")
-                     if (v := r.get(k)) is not None and v > 0]
-            if valid:
-                return round(sum(valid) / len(valid), 1)
-    return None
 
 
 def _to_iso(date_str: str, hours_offset: int = 0) -> str | None:

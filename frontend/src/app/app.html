@@ -7,67 +7,53 @@
         <path d="M4 16 L16 13 L28 16 L16 19 Z" fill="#4fa3d1" />
       </svg>
       <div>
-        <h1 class="brand__name">Jeff's</h1>
+        <h1 class="brand__name">Ibis</h1>
         <p class="brand__tagline">Multi-model hurricane tracker</p>
       </div>
     </div>
 
-    @if (stormService.selectedStorm(); as storm) {
-      <div class="storm-banner">
-        <span class="storm-banner__name">{{ storm.name }}</span>
-        @if (storm.classification) {
-          <span class="storm-banner__chip">{{ storm.classification }}</span>
-        }
-        @if (storm.intensityKt != null) {
-          <span class="storm-banner__stat">{{ storm.intensityKt }} kt</span>
-        }
-        @if (storm.pressureMb != null) {
-          <span class="storm-banner__stat storm-banner__stat--secondary">{{ storm.pressureMb }} mb</span>
-        }
-        @if (storm.lastUpdate) {
-          <span class="storm-banner__updated">{{ storm.lastUpdate | date: 'short' }}</span>
+    @if (stormService.selectedStorms().length > 0) {
+      <div class="storm-banner-row">
+        @for (storm of stormService.selectedStorms(); track storm.atcfId) {
+          <div class="storm-banner">
+            <span class="storm-banner__name">{{ storm.name }}</span>
+            @if (storm.classification) {
+              <span class="storm-banner__chip">{{ storm.classification }}</span>
+            }
+            @if (storm.intensityKt != null) {
+              <span class="storm-banner__stat">{{ storm.intensityKt }} kt</span>
+            }
+            @if (storm.pressureMb != null) {
+              <span class="storm-banner__stat">{{ storm.pressureMb }} mb</span>
+            }
+            @if (storm.lastUpdate) {
+              <span class="storm-banner__updated">
+                updated {{ storm.lastUpdate | date: 'short' }}
+              </span>
+            }
+          </div>
         }
       </div>
     }
-
-    <button
-      class="sidebar-toggle"
-      type="button"
-      (click)="toggleSidebar()"
-      [attr.aria-expanded]="sidebarOpen()"
-      aria-label="Toggle sidebar"
-    >
-      @if (sidebarOpen()) {
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <line x1="2" y1="5" x2="16" y2="5"/>
-          <line x1="2" y1="9" x2="16" y2="9"/>
-          <line x1="2" y1="13" x2="16" y2="13"/>
-        </svg>
-      } @else {
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <line x1="2" y1="5" x2="16" y2="5"/>
-          <line x1="2" y1="9" x2="16" y2="9"/>
-          <line x1="2" y1="13" x2="16" y2="13"/>
-        </svg>
-      }
-    </button>
   </header>
 
   <div class="shell__body">
-    <aside class="sidebar" [class.sidebar--collapsed]="!sidebarOpen()">
+    <aside class="sidebar">
       <app-storm-list
         [storms]="stormService.storms()"
-        [selectedAtcfId]="selectedAtcfId()"
+        [selectedIds]="stormService.selectedIds()"
+        [loadingIds]="stormService.loadingIds()"
         [loading]="stormService.stormsLoading()"
         [error]="stormService.stormsError()"
-        (pick)="selectStorm($event)"
+        (toggle)="toggleStorm($event)"
       />
 
       <div class="sidebar__divider"></div>
 
       <app-model-legend
-        [tracks]="stormService.selectedStorm()?.tracks ?? []"
+        [tracks]="allModelTracks()"
         [visibleModelIds]="visibleModelIds()"
+        [hasSelection]="stormService.selectedStorms().length > 0"
         (toggleModel)="toggleModel($event)"
         (showAll)="showAllModels()"
         (hideAll)="hideAllModels()"
@@ -75,19 +61,11 @@
     </aside>
 
     <main class="map-area">
-      @if (stormService.selectedStormLoading()) {
-        <div class="map-overlay">Loading forecast tracks&hellip;</div>
-      }
-      @if (stormService.selectedStormError()) {
-        <div class="map-overlay map-overlay--error">
-          {{ stormService.selectedStormError() }}
-        </div>
-      }
-      @if (!stormService.selectedStorm() && !stormService.selectedStormLoading()) {
-        <div class="map-overlay">Pick a storm from the list to see its tracks.</div>
+      @if (stormService.selectedStorms().length === 0) {
+        <div class="map-overlay">Check one or more storms in the list to see their tracks.</div>
       }
       <app-hurricane-map
-        [storm]="stormService.selectedStorm()"
+        [storms]="stormService.selectedStorms()"
         [visibleModelIds]="visibleModelIds()"
       />
     </main>

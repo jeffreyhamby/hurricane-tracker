@@ -1,4 +1,4 @@
-# Jeff's &middot; Hurricane Model Tracker
+# Ibis &middot; Hurricane Model Tracker
 
 A live tropical-cyclone tracker inspired by the old *IbisEye.com*: pick an
 active storm and see **every** forecast model's track (GFS, ECMWF, UKMET,

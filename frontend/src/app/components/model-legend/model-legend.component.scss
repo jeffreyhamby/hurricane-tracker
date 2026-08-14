@@ -108,35 +108,3 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-// ── Model tooltip ─────────────────────────────────────────────────────────────
-// position: fixed so it escapes the sidebar's overflow-y:auto clipping context.
-
-.model-tooltip {
-  position: fixed;
-  z-index: 2000;
-  transform: translateY(-50%);
-  width: 230px;
-  background: #0f2136;
-  border: 1px solid #1c3349;
-  border-radius: 4px;
-  padding: 0.6rem 0.75rem;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
-  pointer-events: none;
-}
-
-.model-tooltip__id {
-  display: block;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: #e8a33d;
-  margin-bottom: 0.3rem;
-}
-
-.model-tooltip__desc {
-  margin: 0;
-  font-size: 0.74rem;
-  color: #8fa6c2;
-  line-height: 1.55;
-}

@@ -1,8 +1,13 @@
 <div class="panel">
-  <h2 class="panel__title">Active Storms</h2>
+  <div class="panel__header">
+    <h2 class="panel__title">Active Storms</h2>
+    @if (selectedIds().size > 0) {
+      <span class="panel__count">{{ selectedIds().size }} shown</span>
+    }
+  </div>
 
   @if (loading()) {
-    <p class="panel__hint">Checking NHC for active systems&hellip;</p>
+    <p class="panel__hint">Checking for active systems&hellip;</p>
   }
 
   @if (error()) {
@@ -12,34 +17,60 @@
   @if (!loading() && !error() && storms().length === 0) {
     <p class="panel__hint">
       No active storms right now. Nothing forming means nothing to track -
-      check back during hurricane season (June&ndash;November, Atlantic).
+      check back during hurricane/typhoon/cyclone season for the relevant basin.
     </p>
   }
 
-  <ul class="storm-list">
-    @for (storm of storms(); track storm.atcfId) {
-      <li>
-        <button
-          type="button"
-          class="storm-item"
-          [class.storm-item--active]="storm.atcfId === selectedAtcfId()"
-          (click)="pick.emit(storm.atcfId)"
-        >
-          <span
-            class="storm-item__dot"
-            [style.background]="colorForWindSpeed(storm.intensityKt)"
-          ></span>
-          <span class="storm-item__body">
-            <span class="storm-item__name">{{ storm.name }}</span>
-            <span class="storm-item__meta">
-              {{ categoryForWindSpeed(storm.intensityKt) }}
-              @if (storm.intensityKt != null) {
-                &middot; {{ storm.intensityKt }} kt
+  @if (storms().length > 0) {
+    <p class="panel__hint">Check any number of storms to compare them.</p>
+  }
+
+  @for (group of groups(); track group.category) {
+    <details class="accordion" open>
+      <summary class="accordion__summary">
+        <span class="accordion__label">{{ group.label }}</span>
+        <span class="accordion__count">{{ group.storms.length }}</span>
+      </summary>
+
+      <p class="accordion__note">{{ group.note }}</p>
+
+      <ul class="storm-list">
+        @for (storm of group.storms; track storm.atcfId) {
+          <li>
+            <label
+              class="storm-item"
+              [class.storm-item--active]="selectedIds().has(storm.atcfId)"
+            >
+              <input
+                type="checkbox"
+                [checked]="selectedIds().has(storm.atcfId)"
+                (change)="toggle.emit(storm.atcfId)"
+              />
+              <span
+                class="storm-item__dot"
+                [style.background]="colorForWindSpeed(storm.intensityKt)"
+                [style.box-shadow]="
+                  selectedIds().has(storm.atcfId)
+                    ? '0 0 0 2px ' + accentColorForStorm(storm.atcfId)
+                    : '0 0 0 2px rgba(220, 232, 242, 0.15)'
+                "
+              ></span>
+              <span class="storm-item__body">
+                <span class="storm-item__name">{{ storm.name }}</span>
+                <span class="storm-item__meta">
+                  {{ categoryForWindSpeed(storm.intensityKt) }}
+                  @if (storm.intensityKt != null) {
+                    &middot; {{ storm.intensityKt }} kt
+                  }
+                </span>
+              </span>
+              @if (loadingIds().has(storm.atcfId)) {
+                <span class="storm-item__spinner" aria-label="Loading"></span>
               }
-            </span>
-          </span>
-        </button>
-      </li>
-    }
-  </ul>
+            </label>
+          </li>
+        }
+      </ul>
+    </details>
+  }
 </div>

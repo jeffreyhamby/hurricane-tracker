@@ -2,42 +2,6 @@
  * across the legend, the map lines, and the markers. Unlisted models fall
  * back to a deterministic color derived from their id (see colorForModel). */
 
-export const MODEL_DESCRIPTIONS: Record<string, string> = {
-  OFCL: 'NHC Official Forecast — the authoritative track and intensity forecast issued by the National Hurricane Center every 6 hours.',
-  OFCI: 'NHC Official Forecast interpolated to 6-hourly intervals between official issuance times.',
-  PFCI: 'Official forecast with post-processed intensity corrections applied by NHC.',
-  AVNO: 'GFS (Global Forecast System) — NOAA\'s primary global NWP model, run 4× daily at 13 km resolution.',
-  AVNI: 'GFS track interpolated to 6-hourly intervals.',
-  GFSO: 'GFS output post-processed for tropical cyclone track guidance.',
-  GFSI: 'GFS tropical output interpolated to 6-hourly intervals.',
-  EMX:  'ECMWF — European Centre for Medium-Range Weather Forecasts global model. Widely regarded as the world\'s most accurate global forecast model.',
-  EMXI: 'ECMWF track interpolated to 6-hourly intervals.',
-  ECMW: 'ECMWF global model (alternate processing stream).',
-  UKM:  'UKMET — UK Met Office Unified Model. High-skill global NWP model with strong performance in the Atlantic.',
-  UKMI: 'UKMET track interpolated to 6-hourly intervals.',
-  UKX:  'UKMET global model (alternate processing).',
-  UKXI: 'UKMET interpolated (alternate processing).',
-  CMC:  'CMC — Canadian Meteorological Centre global forecast model.',
-  CMCI: 'CMC track interpolated to 6-hourly intervals.',
-  NVGM: 'NAVGEM — U.S. Navy Global Environmental Model, run operationally for DoD weather support.',
-  NVGI: 'NAVGEM track interpolated to 6-hourly intervals.',
-  HWRF: 'HWRF — Hurricane Weather Research and Forecasting model. High-resolution moving-nest model with detailed inner-core physics, optimized for rapid intensification.',
-  HMON: 'HMON — Hurricane Multi-scale Ocean-coupled Non-hydrostatic model. Coupled ocean-atmosphere model for improved intensity guidance.',
-  COTC: 'COAMPS-TC — U.S. Navy Coupled Ocean/Atmosphere Mesoscale Prediction System for Tropical Cyclones.',
-  CTCX: 'COAMPS-TC experimental configuration with enhanced physics packages.',
-  TVCN: 'TVCN — Track Variable Consensus. The primary operational multi-model track consensus used daily by NHC forecasters.',
-  TVCE: 'TVCE — Early consensus computed from the subset of models available earlier in the forecast cycle.',
-  TVCC: 'TVCC — Consensus with statistical bias corrections applied to each member model.',
-  GFEX: 'GEFS Ensemble Mean — average of 31 GFS ensemble members. Ensemble means typically outperform any single deterministic run.',
-  AEMN: 'GEFS Ensemble Mean (tropical processing) — average of GFS ensemble members processed for tropical track guidance.',
-  EEMN: 'ECMWF Ensemble Mean — average of 51 ensemble members from the highest-skill global model.',
-  FSSE: 'FSU Superensemble — Florida State University statistically weighted multi-model blend, calibrated against historical model performance records.',
-  HCCA: 'HCCA — HFIP Corrected Consensus Aid. Bias-corrected multi-model consensus developed under NOAA\'s Hurricane Forecast Improvement Program.',
-  IVCN: 'Intensity Consensus — multi-model consensus targeting wind speed intensity forecasts specifically.',
-  DSHP: 'SHIPS — Statistical Hurricane Intensity Prediction Scheme. Statistical-dynamical model using large-scale environmental predictors.',
-  LGEM: 'LGEM — Logistic Growth Equation Model. Simplified dynamical intensity model with statistical calibration against observed intensification rates.',
-};
-
 export interface ModelStyle {
   color: string;
   weight: number;
@@ -87,6 +51,23 @@ export function styleForModel(modelId: string): ModelStyle {
     hash = (hash * 31 + modelId.charCodeAt(i)) >>> 0;
   }
   return { color: FALLBACK_PALETTE[hash % FALLBACK_PALETTE.length], weight: 2 };
+}
+
+/** Distinct ring colors for telling multiple simultaneously-shown storms
+ * apart (used for the current-position marker outline and its label), kept
+ * visually separate from the model-track palette above so the two encodings
+ * don't get confused with each other. */
+const STORM_PALETTE = [
+  '#F2C94C', '#6FCF97', '#C94FD1', '#4FA3D1', '#E8A33D',
+  '#7CC6C6', '#B285D6', '#E8756A',
+];
+
+export function accentColorForStorm(atcfId: string): string {
+  let hash = 0;
+  for (let i = 0; i < atcfId.length; i++) {
+    hash = (hash * 31 + atcfId.charCodeAt(i)) >>> 0;
+  }
+  return STORM_PALETTE[hash % STORM_PALETTE.length];
 }
 
 /** Saffir-Simpson-ish category coloring for storm intensity markers,

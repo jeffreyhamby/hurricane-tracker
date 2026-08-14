@@ -55,6 +55,8 @@ async def fetch_active_storms(client: httpx.AsyncClient) -> list[StormSummary]:
                 movement_speed_kt=_to_float(_first(raw, "movementSpeedNumeric", "movementSpeed")),
                 last_update=_first(raw, "lastUpdate"),
                 basin=_first(raw, "basin"),
+                category="hurricane",
+                has_model_guidance=True,
             )
         )
 

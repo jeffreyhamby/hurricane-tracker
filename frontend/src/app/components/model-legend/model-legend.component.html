@@ -10,13 +10,21 @@
     }
   </div>
 
-  @if (rows().length === 0) {
-    <p class="panel__hint">Select a storm to see its forecast models.</p>
+  @if (rows().length === 0 && !hasSelection()) {
+    <p class="panel__hint">Check a storm to see its forecast models.</p>
+  }
+
+  @if (rows().length === 0 && hasSelection()) {
+    <p class="panel__hint">
+      No model guidance available for the checked storm(s) - typhoons and
+      cyclones are track-history only (see the note under their group in the
+      storm list).
+    </p>
   }
 
   <ul class="legend-list">
     @for (row of rows(); track row.modelId) {
-      <li (mouseenter)="onRowEnter($event, row.modelId)" (mouseleave)="onRowLeave()">
+      <li>
         <label class="legend-row" [class.legend-row--official]="row.isOfficial">
           <input
             type="checkbox"
@@ -31,14 +39,3 @@
     }
   </ul>
 </div>
-
-@if (tooltipModelId() && tooltipDescription()) {
-  <div
-    class="model-tooltip"
-    [style.left.px]="tooltipPos().x"
-    [style.top.px]="tooltipPos().y"
-  >
-    <span class="model-tooltip__id">{{ tooltipModelId() }}</span>
-    <p class="model-tooltip__desc">{{ tooltipDescription() }}</p>
-  </div>
-}

@@ -1,5 +1,7 @@
 /** Mirrors backend/app/models.py - keep in sync with the API. */
 
+export type StormCategory = 'hurricane' | 'typhoon' | 'cyclone';
+
 export interface TrackPoint {
   tau: number;
   lat: number;
@@ -8,7 +10,6 @@ export interface TrackPoint {
   maxWindKt?: number | null;
   minPressureMb?: number | null;
   stormType?: string | null;
-  radiusNm?: number | null;
 }
 
 export interface ModelTrack {
@@ -32,6 +33,13 @@ export interface StormSummary {
   movementSpeedKt?: number | null;
   lastUpdate?: string | null;
   basin?: string | null;
+  /** 'hurricane' (NHC/ATCF), 'typhoon' (WP basin), or 'cyclone' (NI/SI/SP/SA
+   * basins) - drives which accordion group a storm sits in. */
+  category: StormCategory;
+  /** False for typhoons/cyclones: track history only, since no public
+   * multi-model forecast guidance exists for those basins (see backend
+   * ibtracs.py for why). */
+  hasModelGuidance: boolean;
 }
 
 export interface StormDetail extends StormSummary {
@@ -51,7 +59,6 @@ export function adaptTrackPoint(raw: any): TrackPoint {
     maxWindKt: raw.max_wind_kt,
     minPressureMb: raw.min_pressure_mb,
     stormType: raw.storm_type,
-    radiusNm: raw.radius_nm ?? null,
   };
 }
 
@@ -79,6 +86,8 @@ export function adaptStormSummary(raw: any): StormSummary {
     movementSpeedKt: raw.movement_speed_kt,
     lastUpdate: raw.last_update,
     basin: raw.basin,
+    category: (raw.category ?? 'hurricane') as StormCategory,
+    hasModelGuidance: raw.has_model_guidance ?? true,
   };
 }
 

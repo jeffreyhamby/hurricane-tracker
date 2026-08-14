@@ -10,23 +10,22 @@
   flex-direction: column;
 }
 
-// ── Header ────────────────────────────────────────────────────────────────────
-
 .shell__header {
   flex: none;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: space-between;
+  gap: 1.5rem;
   padding: 0.7rem 1.25rem;
   background: #0f2136;
   border-bottom: 1px solid #1c3349;
+  flex-wrap: wrap;
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  flex: none;
 }
 
 .brand__mark {
@@ -53,16 +52,20 @@
   letter-spacing: 0.02em;
 }
 
+.storm-banner-row {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  flex-wrap: wrap;
+}
+
 .storm-banner {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.6rem;
   font-family: 'IBM Plex Mono', monospace;
   font-size: 0.75rem;
   color: #dce8f2;
-  flex: 1;
-  min-width: 0;
 }
 
 .storm-banner__name {
@@ -79,44 +82,16 @@
   padding: 0.12rem 0.45rem;
   border-radius: 3px;
   color: #e8a33d;
-  white-space: nowrap;
 }
 
 .storm-banner__stat {
   color: #8fa6c2;
-  white-space: nowrap;
 }
 
 .storm-banner__updated {
   color: #5d7590;
   font-size: 0.68rem;
-  white-space: nowrap;
 }
-
-// Sidebar toggle — desktop: hidden; mobile: visible
-.sidebar-toggle {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  margin-left: auto;
-  background: none;
-  border: 1px solid #1c3349;
-  border-radius: 4px;
-  color: #8fa6c2;
-  cursor: pointer;
-  touch-action: manipulation;
-
-  &:hover,
-  &:active {
-    background: #132a42;
-    color: #dce8f2;
-  }
-}
-
-// ── Body ──────────────────────────────────────────────────────────────────────
 
 .shell__body {
   flex: 1;
@@ -166,7 +141,6 @@
   padding: 0.5rem 0.9rem;
   border-radius: 4px;
   pointer-events: none;
-  white-space: nowrap;
 }
 
 .map-overlay--error {
@@ -174,77 +148,15 @@
   color: #e8556b;
 }
 
-// ── Mobile ────────────────────────────────────────────────────────────────────
-
 @media (max-width: 720px) {
-  .shell__header {
-    padding: 0.5rem 0.85rem;
-    gap: 0.6rem;
-  }
-
-  .brand__tagline {
-    display: none;
-  }
-
-  // Pressure reading is less critical; hide it to keep the banner tight
-  .storm-banner__stat--secondary,
-  .storm-banner__updated {
-    display: none;
-  }
-
-  .sidebar-toggle {
-    display: flex;
-  }
-
   .shell__body {
     flex-direction: column;
   }
 
   .sidebar {
-    width: 100%;
+    width: auto;
+    max-height: 45vh;
     border-right: none;
     border-bottom: 1px solid #1c3349;
-    overflow-y: auto;
-    // Max-height drives the collapse animation
-    max-height: 46vh;
-    padding: 0.75rem;
-    gap: 0.75rem;
-    transition: max-height 0.28s ease, padding 0.28s ease, border-color 0.28s ease;
-
-    &.sidebar--collapsed {
-      max-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      overflow: hidden;
-      border-bottom-color: transparent;
-    }
-  }
-
-  .map-area {
-    flex: 1;
-    min-height: 0;
-  }
-
-  .map-overlay {
-    font-size: 0.72rem;
-    max-width: calc(100vw - 2rem);
-    white-space: normal;
-    text-align: center;
-  }
-}
-
-// Very small screens (iPhone SE, etc.)
-@media (max-width: 400px) {
-  .brand__name {
-    font-size: 1rem;
-  }
-
-  .storm-banner__name {
-    font-size: 0.85rem;
-  }
-
-  .storm-banner__chip,
-  .storm-banner__stat {
-    font-size: 0.68rem;
   }
 }

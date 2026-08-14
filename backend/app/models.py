@@ -16,7 +16,6 @@ class TrackPoint(BaseModel):
     max_wind_kt: Optional[float] = None
     min_pressure_mb: Optional[float] = None
     storm_type: Optional[str] = Field(None, description="ATCF storm type code, e.g. HU, TS, TD, EX")
-    radius_nm: Optional[float] = Field(None, description="Average 34-kt wind radius in nautical miles, if available")
 
 
 class ModelTrack(BaseModel):
@@ -33,7 +32,7 @@ class ModelTrack(BaseModel):
 class StormSummary(BaseModel):
     """Lightweight summary of an active storm, used for the storm picker."""
 
-    atcf_id: str = Field(..., description="ATCF storm id, e.g. AL092026")
+    atcf_id: str = Field(..., description="Storm id - ATCF id for hurricanes (e.g. AL092026), IBTrACS SID for typhoons/cyclones")
     name: str
     classification: Optional[str] = None
     intensity_kt: Optional[float] = None
@@ -44,6 +43,14 @@ class StormSummary(BaseModel):
     movement_speed_kt: Optional[float] = None
     last_update: Optional[str] = None
     basin: Optional[str] = None
+    category: str = Field(
+        "hurricane",
+        description="'hurricane' (NHC/ATCF, full model guidance), 'typhoon' (WP basin), "
+        "or 'cyclone' (NI/SI/SP/SA basins) - the latter two are track-history only, no model guidance",
+    )
+    has_model_guidance: bool = Field(
+        True, description="False for typhoons/cyclones, where only track history is publicly available"
+    )
 
 
 class StormDetail(StormSummary):
